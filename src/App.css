@@ -1,8 +1,60 @@
+/* Warna mode terang */
+:root {
+  --kl-surface: #ffffff;
+  --kl-text: #1a1a1a;
+  --kl-muted: #666666;
+  --kl-border: #dddddd;
+  --kl-input-border: #cccccc;
+  --kl-soft: #f3efe8;
+  --kl-soft-text: #5c5346;
+  --kl-cover: #ece7df;
+  --kl-cover-text: #555555;
+  --kl-star: #b07612;
+  --kl-error: #b42318;
+}
+
+/* Warna mode gelap: otomatis dipakai kalau HP/laptop sedang night mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kl-surface: #1f2023;
+    --kl-text: #f2f2f2;
+    --kl-muted: #a8a8a8;
+    --kl-border: #3a3b40;
+    --kl-input-border: #55565c;
+    --kl-soft: #2d2a25;
+    --kl-soft-text: #e6dccb;
+    --kl-cover: #2d2a25;
+    --kl-cover-text: #cfc5b5;
+    --kl-star: #f0b44c;
+    --kl-error: #ff8a80;
+  }
+}
+
 h1 {
   font-size: clamp(28px, 6vw, 48px);
   margin: 24px 16px 12px;
 }
 
+/* Bar atas */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 16px;
+}
+
+.top-bar-user {
+  font-size: 13px;
+  color: var(--kl-muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Daftar buku */
 .book-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -11,7 +63,7 @@ h1 {
 }
 
 .book-card {
-  border: 1px solid #ddd;
+  border: 1px solid var(--kl-border);
   border-radius: 12px;
   padding: 12px;
   display: flex;
@@ -32,8 +84,8 @@ h1 {
 }
 
 .book-cover-placeholder {
-  background: #ece7df;
-  color: #555;
+  background: var(--kl-cover);
+  color: var(--kl-cover-text);
   font-size: 14px;
   display: flex;
   align-items: flex-end;
@@ -49,39 +101,32 @@ h1 {
 
 .book-author {
   font-size: 13px;
-  color: #666;
+  color: var(--kl-muted);
   margin: 0;
 }
 
 .book-rating {
   font-size: 13px;
-  color: #c98a1a;
+  color: var(--kl-star);
   margin: 0;
 }
 
-.top-bar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  padding: 10px 16px;
+.book-status {
+  align-self: flex-start;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--kl-soft);
+  color: var(--kl-soft-text);
+  margin: 0;
 }
 
-.top-bar-user {
-  font-size: 13px;
-  color: #666;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
+/* Form login */
 .login-form {
   max-width: 360px;
   margin: 16px auto;
   padding: 20px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--kl-border);
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -105,12 +150,14 @@ h1 {
   height: 44px;
   padding: 0 12px;
   font-size: 16px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--kl-input-border);
   border-radius: 8px;
+  background: var(--kl-surface);
+  color: var(--kl-text);
 }
 
 .form-error {
-  color: #b42318;
+  color: var(--kl-error);
   font-size: 14px;
   margin: 0;
 }
@@ -120,13 +167,15 @@ h1 {
   gap: 8px;
 }
 
+/* Tombol */
 .form-actions button,
 .top-bar button {
   min-height: 44px;
   padding: 0 16px;
   border-radius: 8px;
-  border: 1px solid #ccc;
-  background: #fff;
+  border: 1px solid var(--kl-input-border);
+  background: var(--kl-surface);
+  color: var(--kl-text);
   font-size: 14px;
   cursor: pointer;
 }
