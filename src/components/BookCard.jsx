@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function BookCard({ title, author, rating, cover, status }) {
+function BookCard({ title, author, rating, cover, status, onEdit }) {
   const [imageFailed, setImageFailed] = useState(false);
   const showCover = cover && !imageFailed;
 
@@ -29,6 +29,17 @@ function BookCard({ title, author, rating, cover, status }) {
         <p className="book-rating" aria-label={`${rating} out of 5 stars`}>
           {"★".repeat(rating)}
         </p>
+      )}
+
+      {onEdit && (
+        <button
+          type="button"
+          className="card-edit"
+          onClick={onEdit}
+          aria-label={`Edit ${title}`}
+        >
+          Edit
+        </button>
       )}
     </article>
   );

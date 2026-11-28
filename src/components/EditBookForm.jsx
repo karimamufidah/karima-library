@@ -1,0 +1,178 @@
+import { useState } from "react";
+import { deleteBook, updateBook } from "../services/books";
+
+function EditBookForm({ book, onDone, onCancel }) {
+  const [form, setForm] = useState({
+    title: book.title ?? "",
+    authors: book.authorList.join(", "),
+    cover: book.cover ?? "",
+    bookType: book.bookType ?? "fiction",
+    language: book.language ?? "",
+    status: book.statusCode ?? "to_read",
+  });
+  const [error, setError] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+
+  function update(field) {
+    return (event) =>
+      setForm((current) => ({ ...current, [field]: event.target.value }));
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    const authors = form.authors
+      .split(",")
+      .map((name) => name.trim())
+      .filter(Boolean);
+
+    if (!form.title.trim() || authors.length === 0) {
+      setError("Title and at least one author are required.");
+      return;
+    }
+
+    setError(null);
+    setSaving(true);
+    try {
+      await updateBook(book.id, { ...form, authors });
+      onDone();
+    } catch (err) {
+      console.error(err);
+      setError("Couldn't save changes. Please try again.");
+      setSaving(false);
+    }
+  }
+
+  async function handleDelete() {
+    setError(null);
+    setSaving(true);
+    try {
+      await deleteBook(book.id);
+      onDone();
+    } catch (err) {
+      console.error(err);
+      setError("Couldn't delete the book. Please try again.");
+      setSaving(false);
+    }
+  }
+
+  const knownLanguages = ["", "id", "en", "ko"];
+
+  return (
+    <form className="book-form" onSubmit={handleSubmit}>
+      <h2>Edit book</h2>
+
+      <fieldset>
+        <label>
+          Title *
+          <input value={form.title} onChange={update("title")} required />
+        </label>
+
+        <label>
+          Author(s) *
+          <input
+            value={form.authors}
+            onChange={update("authors")}
+            placeholder="Separate multiple authors with commas"
+            required
+          />
+        </label>
+
+        <label>
+          Cover image URL
+          <input
+            type="url"
+            value={form.cover}
+            onChange={update("cover")}
+            placeholder="https://..."
+          />
+        </label>
+
+        <label>
+          Type
+          <select value={form.bookType} onChange={update("bookType")}>
+            <option value="fiction">Fiction</option>
+            <option value="non_fiction">Non-fiction</option>
+          </select>
+        </label>
+
+        <label>
+          Language
+          <select value={form.language} onChange={update("language")}>
+            <option value="">Not set</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="en">English</option>
+            <option value="ko">Korean</option>
+            {!knownLanguages.includes(form.language) && (
+              <option value={form.language}>{form.language}</option>
+            )}
+          </select>
+        </label>
+
+        <label>
+          Reading status
+          <select value={form.status} onChange={update("status")}>
+            <option value="to_read">To Be Read</option>
+            <option value="currently_reading">Reading</option>
+            <option value="read">Read</option>
+            <option value="dnf">Did not finish</option>
+          </select>
+        </label>
+      </fieldset>
+
+      {error && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      <div className="form-actions">
+        <button type="submit" disabled={saving}>
+          {saving ? "Saving..." : "Save changes"}
+        </button>
+        <button type="button" onClick={onCancel} disabled={saving}>
+          Cancel
+        </button>
+      </div>
+
+      <div className="danger-zone">
+        {confirmingDelete ? (
+          <>
+            <p>
+              Delete “{book.title}” together with all its copies, reviews and
+              reading status? This can’t be undone.
+            </p>
+            <div className="form-actions">
+              <button
+                type="button"
+                className="button-danger"
+                onClick={handleDelete}
+                disabled={saving}
+              >
+                Yes, delete
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmingDelete(false)}
+                disabled={saving}
+              >
+                Keep it
+              </button>
+            </div>
+          </>
+        ) : (
+          <button
+            type="button"
+            className="button-danger-outline"
+            onClick={() => setConfirmingDelete(true)}
+          >
+            Delete book
+          </button>
+        )}
+      </div>
+    </form>
+  );
+}
+
+export default EditBookForm;

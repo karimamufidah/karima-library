@@ -245,3 +245,73 @@ h1 {
   width: 20px;
   height: 20px;
 }
+
+/* Tombol edit di kartu */
+.card-edit {
+  align-self: flex-start;
+  margin-top: auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--kl-input-border);
+  background: var(--kl-surface);
+  color: var(--kl-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Pop-up */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  background: var(--kl-surface);
+  border-radius: 12px;
+}
+
+.modal .book-form {
+  margin: 0;
+}
+
+/* Area hapus */
+.danger-zone {
+  border-top: 1px solid var(--kl-border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.danger-zone p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.button-danger-outline {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--kl-error);
+  background: transparent;
+  color: var(--kl-error);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.form-actions .button-danger {
+  border-color: var(--kl-error);
+  background: var(--kl-error);
+  color: var(--kl-surface);
+}

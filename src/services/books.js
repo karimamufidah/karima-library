@@ -14,6 +14,8 @@ export async function getBooks() {
       id,
       title,
       cover,
+      book_type,
+      language,
       book_authors ( authors ( name ) ),
       reviews ( rating ),
       reading_status ( status )
@@ -27,15 +29,20 @@ export async function getBooks() {
       ? book.reading_status[0]?.status
       : book.reading_status?.status;
 
+    const authorList = book.book_authors
+      .map((link) => link.authors?.name)
+      .filter(Boolean);
+
     return {
       id: book.id,
       title: book.title,
       cover: book.cover,
-      author: book.book_authors
-        .map((link) => link.authors?.name)
-        .filter(Boolean)
-        .join(", "),
+      bookType: book.book_type,
+      language: book.language,
+      authorList,
+      author: authorList.join(", "),
       rating: book.reviews?.[0]?.rating ?? null,
+      statusCode: status ?? null,
       status: STATUS_LABELS[status] ?? null,
     };
   });
@@ -61,4 +68,31 @@ export async function addBook(book) {
 
   if (error) throw error;
   return data;
+}
+
+export async function updateBook(id, book) {
+  const { error } = await supabase.rpc("update_book", {
+    p_book_id: id,
+    p_title: book.title,
+    p_authors: book.authors,
+    p_book_type: book.bookType,
+    p_status: book.status,
+    p_cover: book.cover || null,
+    p_language: book.language || null,
+  });
+
+  if (error) throw error;
+}
+
+export async function deleteBook(id) {
+  const { data, error } = await supabase
+    .from("books")
+    .delete()
+    .eq("id", id)
+    .select("id");
+
+  if (error) throw error;
+  if (!data || data.length === 0) {
+    throw new Error("Book was not deleted. Are you logged in?");
+  }
 }

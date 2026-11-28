@@ -5,6 +5,7 @@ import AddBookForm from "./components/AddBookForm";
 import { getBooks } from "./services/books";
 import { getSession, onAuthChange, signOut } from "./services/auth";
 import "./App.css";
+import EditBookForm from "./components/EditBookForm";
 
 function App() {
   const [books, setBooks] = useState([]);
@@ -12,6 +13,7 @@ function App() {
   const [session, setSession] = useState(null);
   const [showLogin, setShowLogin] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [editingBook, setEditingBook] = useState(null);
 
   function loadBooks() {
     getBooks()
@@ -32,7 +34,7 @@ function App() {
   const filteredBooks = books.filter(
     (book) =>
       (book.title ?? "").toLowerCase().includes(query) ||
-      (book.author ?? "").toLowerCase().includes(query)
+      (book.author ?? "").toLowerCase().includes(query),
   );
 
   return (
@@ -92,10 +94,30 @@ function App() {
               rating={book.rating}
               cover={book.cover}
               status={book.status}
+              onEdit={session ? () => setEditingBook(book) : undefined}
             />
           ))
         )}
       </div>
+      {session && editingBook && (
+        <div className="modal-backdrop">
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Edit ${editingBook.title}`}
+          >
+            <EditBookForm
+              book={editingBook}
+              onDone={() => {
+                setEditingBook(null);
+                loadBooks();
+              }}
+              onCancel={() => setEditingBook(null)}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

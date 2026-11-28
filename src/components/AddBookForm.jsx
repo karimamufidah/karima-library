@@ -54,7 +54,9 @@ function AddBookForm({ onSaved, onCancel }) {
       onSaved();
     } catch (err) {
       console.error(err);
-      setError("Couldn't save the book. Please check the fields and try again.");
+      setError(
+        "Couldn't save the book. Please check the fields and try again.",
+      );
     } finally {
       setSaving(false);
     }
@@ -103,8 +105,9 @@ function AddBookForm({ onSaved, onCancel }) {
         <label>
           Language
           <select value={form.language} onChange={update("language")}>
-            <option value="id">Indonesian</option>
+            <option value="id">Bahasa Indonesia</option>
             <option value="en">English</option>
+            <option value="ko">Korean</option>
           </select>
         </label>
 
@@ -183,7 +186,11 @@ function AddBookForm({ onSaved, onCancel }) {
 
         <label>
           Purchase date
-          <input type="date" value={form.buyDate} onChange={update("buyDate")} />
+          <input
+            type="date"
+            value={form.buyDate}
+            onChange={update("buyDate")}
+          />
         </label>
 
         <label>
