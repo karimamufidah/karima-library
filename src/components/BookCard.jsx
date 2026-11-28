@@ -1,11 +1,34 @@
+import { useState } from "react";
+
 function BookCard({ title, author, rating, cover }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const showCover = cover && !imageFailed;
+
   return (
-    <div className="book-card">
-      <img src={cover} alt={title} />
+    <article className="book-card">
+      {showCover ? (
+        <img
+          className="book-cover"
+          src={cover}
+          alt={`Cover of ${title}`}
+          onError={() => setImageFailed(true)}
+        />
+      ) : (
+        <div className="book-cover-placeholder" aria-hidden="true">
+          {title}
+        </div>
+      )}
+
       <h2>{title}</h2>
-      <p>{author}</p>
-      <p>⭐ {rating}</p>
-    </div>
+
+      {author && <p className="book-author">{author}</p>}
+
+      {rating > 0 && (
+        <p className="book-rating" aria-label={`${rating} out of 5 stars`}>
+          {"★".repeat(rating)}
+        </p>
+      )}
+    </article>
   );
 }
 
