@@ -179,3 +179,69 @@ h1 {
   font-size: 14px;
   cursor: pointer;
 }
+
+/* Form tambah buku */
+.book-form {
+  max-width: 480px;
+  margin: 16px auto;
+  padding: 20px;
+  border: 1px solid var(--kl-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.book-form h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.book-form fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.book-form legend {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--kl-muted);
+  margin-bottom: 4px;
+}
+
+.book-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.book-form input:not([type="checkbox"]),
+.book-form select {
+  height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+  border: 1px solid var(--kl-input-border);
+  border-radius: 8px;
+  background: var(--kl-surface);
+  color: var(--kl-text);
+}
+
+.book-form .checkbox-label {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.book-form .checkbox-label input {
+  width: 20px;
+  height: 20px;
+}

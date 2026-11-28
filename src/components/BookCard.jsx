@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function BookCard({ title, author, rating, cover }) {
+function BookCard({ title, author, rating, cover, status }) {
   const [imageFailed, setImageFailed] = useState(false);
   const showCover = cover && !imageFailed;
 
@@ -22,6 +22,8 @@ function BookCard({ title, author, rating, cover }) {
       <h2>{title}</h2>
 
       {author && <p className="book-author">{author}</p>}
+
+      {status && <p className="book-status">{status}</p>}
 
       {rating > 0 && (
         <p className="book-rating" aria-label={`${rating} out of 5 stars`}>

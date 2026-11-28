@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import BookCard from "./components/BookCard";
 import LoginForm from "./components/LoginForm";
-import { supabase } from "./supabase";
+import AddBookForm from "./components/AddBookForm";
+import { getBooks } from "./services/books";
 import { getSession, onAuthChange, signOut } from "./services/auth";
 import "./App.css";
 
@@ -10,9 +11,16 @@ function App() {
   const [search, setSearch] = useState("");
   const [session, setSession] = useState(null);
   const [showLogin, setShowLogin] = useState(false);
+  const [showAddForm, setShowAddForm] = useState(false);
+
+  function loadBooks() {
+    getBooks()
+      .then(setBooks)
+      .catch((error) => console.error(error));
+  }
 
   useEffect(() => {
-    getBooks();
+    loadBooks();
   }, []);
 
   useEffect(() => {
@@ -20,17 +28,11 @@ function App() {
     return onAuthChange(setSession);
   }, []);
 
-  async function getBooks() {
-    const { data, error } = await supabase.from("books").select("*");
-    if (error) {
-      console.error(error);
-      return;
-    }
-    setBooks(data);
-  }
-
-  const filteredBooks = books.filter((book) =>
-    (book.title ?? "").toLowerCase().includes(search.toLowerCase()),
+  const query = search.toLowerCase();
+  const filteredBooks = books.filter(
+    (book) =>
+      (book.title ?? "").toLowerCase().includes(query) ||
+      (book.author ?? "").toLowerCase().includes(query)
   );
 
   return (
@@ -39,6 +41,11 @@ function App() {
         {session ? (
           <>
             <span className="top-bar-user">{session.user.email}</span>
+            {!showAddForm && (
+              <button type="button" onClick={() => setShowAddForm(true)}>
+                + Add book
+              </button>
+            )}
             <button type="button" onClick={signOut}>
               Log out
             </button>
@@ -56,9 +63,19 @@ function App() {
 
       {showLogin && <LoginForm onClose={() => setShowLogin(false)} />}
 
+      {session && showAddForm && (
+        <AddBookForm
+          onSaved={() => {
+            setShowAddForm(false);
+            loadBooks();
+          }}
+          onCancel={() => setShowAddForm(false)}
+        />
+      )}
+
       <input
         type="text"
-        placeholder="Search books..."
+        placeholder="Search title or author..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
@@ -74,6 +91,7 @@ function App() {
               author={book.author}
               rating={book.rating}
               cover={book.cover}
+              status={book.status}
             />
           ))
         )}
