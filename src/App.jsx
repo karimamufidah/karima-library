@@ -1,11 +1,20 @@
 import { useEffect, useState } from "react";
-import BookCard from "./components/BookCard";
+import Shelf from "./components/Shelf";
 import LoginForm from "./components/LoginForm";
 import AddBookForm from "./components/AddBookForm";
+import EditBookForm from "./components/EditBookForm";
 import { getBooks } from "./services/books";
 import { getSession, onAuthChange, signOut } from "./services/auth";
 import "./App.css";
-import EditBookForm from "./components/EditBookForm";
+import BookCard from "./components/BookCard";
+
+const SHELVES = [
+  { code: "currently_reading", name: "Currently Reading" },
+  { code: "read", name: "Read" },
+  { code: "to_read", name: "To Be Read" },
+  { code: "dnf", name: "Did Not Finish" },
+  { code: null, name: "No Status Yet" },
+];
 
 function App() {
   const [books, setBooks] = useState([]);
@@ -14,6 +23,7 @@ function App() {
   const [showLogin, setShowLogin] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
   const [editingBook, setEditingBook] = useState(null);
+  const [view, setView] = useState("shelf");
 
   function loadBooks() {
     getBooks()
@@ -36,6 +46,15 @@ function App() {
       (book.title ?? "").toLowerCase().includes(query) ||
       (book.author ?? "").toLowerCase().includes(query),
   );
+
+  const shelves = SHELVES.map((shelf) => ({
+    ...shelf,
+    books: filteredBooks.filter(
+      (book) => (book.statusCode ?? null) === shelf.code,
+    ),
+  })).filter((shelf) => shelf.books.length > 0);
+
+  const showCatalog = session && view === "catalog";
 
   return (
     <div>
@@ -61,7 +80,10 @@ function App() {
         )}
       </header>
 
-      <h1>Karima's Library 📚</h1>
+      <div className="page-intro">
+        <h1>Karima Library</h1>
+        <p>{books.length} books on the shelves</p>
+      </div>
 
       {showLogin && <LoginForm onClose={() => setShowLogin(false)} />}
 
@@ -76,29 +98,70 @@ function App() {
       )}
 
       <input
-        type="text"
+        type="search"
+        className="search-input"
         placeholder="Search title or author..."
+        aria-label="Search books"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      <div className="book-list">
-        {filteredBooks.length === 0 ? (
-          <p>No books found 📚</p>
-        ) : (
-          filteredBooks.map((book) => (
-            <BookCard
-              key={book.id}
-              title={book.title}
-              author={book.author}
-              rating={book.rating}
-              cover={book.cover}
-              status={book.status}
-              onEdit={session ? () => setEditingBook(book) : undefined}
-            />
-          ))
-        )}
-      </div>
+      {session && (
+        <div className="view-controls">
+          <div className="view-toggle" role="group" aria-label="Choose view">
+            <button
+              type="button"
+              aria-pressed={view === "shelf"}
+              onClick={() => setView("shelf")}
+            >
+              Shelf
+            </button>
+            <button
+              type="button"
+              aria-pressed={view === "catalog"}
+              onClick={() => setView("catalog")}
+            >
+              Catalog
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showCatalog ? (
+        <div className="book-list">
+          {filteredBooks.length === 0 ? (
+            <p className="empty-state">No books found.</p>
+          ) : (
+            filteredBooks.map((book) => (
+              <BookCard
+                key={book.id}
+                title={book.title}
+                author={book.author}
+                rating={book.rating}
+                cover={book.cover}
+                status={book.status}
+                onEdit={() => setEditingBook(book)}
+              />
+            ))
+          )}
+        </div>
+      ) : (
+        <div className="bookshelf">
+          {shelves.length === 0 ? (
+            <p className="empty-state">No books found.</p>
+          ) : (
+            shelves.map((shelf) => (
+              <Shelf
+                key={shelf.name}
+                name={shelf.name}
+                books={shelf.books}
+                onEditBook={session ? setEditingBook : undefined}
+              />
+            ))
+          )}
+        </div>
+      )}
+
       {session && editingBook && (
         <div className="modal-backdrop">
           <div

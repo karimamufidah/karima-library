@@ -11,6 +11,7 @@
   --kl-cover-text: #555555;
   --kl-star: #b07612;
   --kl-error: #b42318;
+  --kl-wood: #a47a52;
 }
 
 /* Warna mode gelap: otomatis dipakai kalau HP/laptop sedang night mode */
@@ -27,6 +28,7 @@
     --kl-cover-text: #cfc5b5;
     --kl-star: #f0b44c;
     --kl-error: #ff8a80;
+    --kl-wood: #6e4f33;
   }
 }
 
@@ -314,4 +316,147 @@ h1 {
   border-color: var(--kl-error);
   background: var(--kl-error);
   color: var(--kl-surface);
+}
+
+.page-intro {
+  padding: 4px 20px 0;
+  text-align: left;
+}
+
+.page-intro h1 {
+  margin: 0;
+}
+
+.page-intro p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--kl-muted);
+}
+
+.search-input {
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+  max-width: 480px;
+  height: 44px;
+  margin: 16px 20px 8px;
+  padding: 0 14px;
+  font-size: 16px;
+  border: 1px solid var(--kl-input-border);
+  border-radius: 10px;
+  background: var(--kl-surface);
+  color: var(--kl-text);
+}
+
+/* Rak buku */
+.bookshelf {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 16px 0 40px;
+  text-align: left;
+}
+
+.shelf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 20px 12px;
+}
+
+.shelf-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.shelf-count {
+  font-size: 13px;
+  color: var(--kl-muted);
+}
+
+.shelf-books {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 200px;
+  padding: 0 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.spine {
+  flex: none;
+  border: none;
+  padding: 0;
+  border-radius: 3px 3px 1px 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font: inherit;
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s ease;
+}
+
+button.spine {
+  cursor: pointer;
+}
+
+button.spine:hover,
+button.spine:focus-visible {
+  transform: translateY(-6px);
+}
+
+.spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  max-height: 100%;
+  padding: 10px 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shelf-ledge {
+  height: 14px;
+  margin: 0 12px;
+  border-radius: 3px;
+  background: var(--kl-wood);
+  box-shadow: 0 6px 10px rgba(80, 52, 24, 0.25);
+}
+
+.empty-state {
+  padding: 0 20px;
+  color: var(--kl-muted);
+}
+
+.view-controls {
+  padding: 8px 20px 0;
+  text-align: left;
+}
+
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--kl-input-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.view-toggle button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  background: var(--kl-surface);
+  color: var(--kl-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.view-toggle button[aria-pressed="true"] {
+  background: var(--kl-soft);
+  color: var(--kl-soft-text);
+  font-weight: 600;
 }
