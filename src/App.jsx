@@ -61,7 +61,7 @@ function App() {
         )}
       </header>
 
-      <h1>My Digital Library 📚</h1>
+      <h1>Karima's Library 📚</h1>
 
       {showLogin && <LoginForm onClose={() => setShowLogin(false)} />}
 
