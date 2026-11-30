@@ -460,3 +460,146 @@ button.spine:focus-visible {
   color: var(--kl-soft-text);
   font-weight: 600;
 }
+
+/* Copy list */
+.copy-section {
+  border-top: 1px solid var(--kl-border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.copy-section h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.copy-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.copy-item {
+  border: 1px solid var(--kl-border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.copy-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.copy-meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--kl-muted);
+}
+
+.copy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.copy-actions button,
+.copy-add {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--kl-input-border);
+  background: var(--kl-surface);
+  color: var(--kl-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.copy-add {
+  align-self: flex-start;
+}
+
+.copy-actions .button-danger {
+  border-color: var(--kl-error);
+  background: var(--kl-error);
+  color: var(--kl-surface);
+}
+
+.copy-actions .button-danger-outline {
+  border-color: var(--kl-error);
+  background: transparent;
+  color: var(--kl-error);
+}
+
+.copy-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px dashed var(--kl-input-border);
+  border-radius: 10px;
+}
+/* Filter */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px 20px 0;
+  text-align: left;
+}
+
+.filter-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--kl-muted);
+}
+
+.filter-bar select {
+  min-width: 140px;
+  height: 44px;
+  padding: 0 10px;
+  font-size: 16px;
+  border: 1px solid var(--kl-input-border);
+  border-radius: 8px;
+  background: var(--kl-surface);
+  color: var(--kl-text);
+}
+
+.filter-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--kl-muted);
+}
+
+.filter-summary button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--kl-input-border);
+  background: var(--kl-surface);
+  color: var(--kl-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Location */
+.book-locations {
+  margin: 0;
+  font-size: 12px;
+  color: var(--kl-muted);
+}

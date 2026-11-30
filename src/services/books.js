@@ -10,7 +10,8 @@ const STATUS_LABELS = {
 export async function getBooks() {
   const { data, error } = await supabase
     .from("books")
-    .select(`
+    .select(
+      `
       id,
       title,
       cover,
@@ -18,8 +19,10 @@ export async function getBooks() {
       language,
       book_authors ( authors ( name ) ),
       reviews ( rating ),
-      reading_status ( status )
-    `)
+      reading_status ( status ),
+      book_copies ( location )
+    `,
+    )
     .order("title");
 
   if (error) throw error;
@@ -33,6 +36,11 @@ export async function getBooks() {
       .map((link) => link.authors?.name)
       .filter(Boolean);
 
+    const copies = book.book_copies ?? [];
+    const locations = [
+      ...new Set(copies.map((copy) => copy.location).filter(Boolean)),
+    ];
+
     return {
       id: book.id,
       title: book.title,
@@ -44,6 +52,8 @@ export async function getBooks() {
       rating: book.reviews?.[0]?.rating ?? null,
       statusCode: status ?? null,
       status: STATUS_LABELS[status] ?? null,
+      locations,
+      copyCount: copies.length,
     };
   });
 }

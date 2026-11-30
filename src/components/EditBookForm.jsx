@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { deleteBook, updateBook } from "../services/books";
+import CopyList from "./CopyList";
 
 function EditBookForm({ book, onDone, onCancel }) {
   const [form, setForm] = useState({
@@ -135,6 +136,8 @@ function EditBookForm({ book, onDone, onCancel }) {
           Cancel
         </button>
       </div>
+
+      <CopyList bookId={book.id} />
 
       <div className="danger-zone">
         {confirmingDelete ? (

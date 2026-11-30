@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import Shelf from "./components/Shelf";
+import BookCard from "./components/BookCard";
+import FilterBar from "./components/FilterBar";
 import LoginForm from "./components/LoginForm";
 import AddBookForm from "./components/AddBookForm";
 import EditBookForm from "./components/EditBookForm";
 import { getBooks } from "./services/books";
 import { getSession, onAuthChange, signOut } from "./services/auth";
+import { EMPTY_FILTERS } from "./constants";
 import "./App.css";
-import BookCard from "./components/BookCard";
 
 const SHELVES = [
   { code: "currently_reading", name: "Currently Reading" },
@@ -19,6 +21,7 @@ const SHELVES = [
 function App() {
   const [books, setBooks] = useState([]);
   const [search, setSearch] = useState("");
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [session, setSession] = useState(null);
   const [showLogin, setShowLogin] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
@@ -32,20 +35,32 @@ function App() {
   }
 
   useEffect(() => {
-    loadBooks();
-  }, []);
-
-  useEffect(() => {
     getSession().then(setSession);
     return onAuthChange(setSession);
   }, []);
 
+  // Muat ulang buku setiap kali status login berubah,
+  // supaya lokasi (data privat) muncul setelah login dan hilang setelah logout
+  useEffect(() => {
+    loadBooks();
+    if (!session) {
+      setFilters((current) => ({ ...current, location: "" }));
+    }
+  }, [session]);
+
   const query = search.toLowerCase();
-  const filteredBooks = books.filter(
-    (book) =>
+  const filteredBooks = books.filter((book) => {
+    const matchesSearch =
       (book.title ?? "").toLowerCase().includes(query) ||
-      (book.author ?? "").toLowerCase().includes(query),
-  );
+      (book.author ?? "").toLowerCase().includes(query);
+    const matchesStatus = !filters.status || book.statusCode === filters.status;
+    const matchesLanguage =
+      !filters.language || book.language === filters.language;
+    const matchesLocation =
+      !filters.location || book.locations.includes(filters.location);
+
+    return matchesSearch && matchesStatus && matchesLanguage && matchesLocation;
+  });
 
   const shelves = SHELVES.map((shelf) => ({
     ...shelf,
@@ -55,6 +70,11 @@ function App() {
   })).filter((shelf) => shelf.books.length > 0);
 
   const showCatalog = session && view === "catalog";
+
+  function closeEditor() {
+    setEditingBook(null);
+    loadBooks();
+  }
 
   return (
     <div>
@@ -106,6 +126,14 @@ function App() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
+      <FilterBar
+        filters={filters}
+        onChange={setFilters}
+        showLocation={Boolean(session)}
+        resultCount={filteredBooks.length}
+        totalCount={books.length}
+      />
+
       {session && (
         <div className="view-controls">
           <div className="view-toggle" role="group" aria-label="Choose view">
@@ -140,6 +168,7 @@ function App() {
                 rating={book.rating}
                 cover={book.cover}
                 status={book.status}
+                locations={book.locations}
                 onEdit={() => setEditingBook(book)}
               />
             ))
@@ -172,11 +201,8 @@ function App() {
           >
             <EditBookForm
               book={editingBook}
-              onDone={() => {
-                setEditingBook(null);
-                loadBooks();
-              }}
-              onCancel={() => setEditingBook(null)}
+              onDone={closeEditor}
+              onCancel={closeEditor}
             />
           </div>
         </div>
