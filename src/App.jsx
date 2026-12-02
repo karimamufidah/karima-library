@@ -69,7 +69,7 @@ function App() {
     ),
   })).filter((shelf) => shelf.books.length > 0);
 
-  const showCatalog = session && view === "catalog";
+  const showCatalog = view === "catalog";
 
   function closeEditor() {
     setEditingBook(null);
@@ -134,26 +134,24 @@ function App() {
         totalCount={books.length}
       />
 
-      {session && (
-        <div className="view-controls">
-          <div className="view-toggle" role="group" aria-label="Choose view">
-            <button
-              type="button"
-              aria-pressed={view === "shelf"}
-              onClick={() => setView("shelf")}
-            >
-              Shelf
-            </button>
-            <button
-              type="button"
-              aria-pressed={view === "catalog"}
-              onClick={() => setView("catalog")}
-            >
-              Catalog
-            </button>
-          </div>
+      <div className="view-controls">
+        <div className="view-toggle" role="group" aria-label="Choose view">
+          <button
+            type="button"
+            aria-pressed={view === "shelf"}
+            onClick={() => setView("shelf")}
+          >
+            Shelf
+          </button>
+          <button
+            type="button"
+            aria-pressed={view === "catalog"}
+            onClick={() => setView("catalog")}
+          >
+            Catalog
+          </button>
         </div>
-      )}
+      </div>
 
       {showCatalog ? (
         <div className="book-list">
@@ -169,9 +167,9 @@ function App() {
                 cover={book.cover}
                 status={book.status}
                 locations={book.locations}
-                tags={book.tags}
+                tags={session ? book.tags : []}
                 isBorrowed={book.isBorrowed}
-                onEdit={() => setEditingBook(book)}
+                onEdit={session ? () => setEditingBook(book) : undefined}
               />
             ))
           )}
