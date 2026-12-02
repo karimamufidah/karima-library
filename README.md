@@ -1,16 +1,42 @@
-# React + Vite
+# Karima Library
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A personal, mobile-first reading tracker for my book collection across Indonesia and Singapore.
 
-Currently, two official plugins are available:
+**Live:** [karima-library.vercel.app](https://karima-library.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Bookshelf homepage](docs/screenshots/shelf.png)
 
-## React Compiler
+## Why
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+My books were tracked in Notion and reviewed on Goodreads, so the data was split across two apps, and I couldn't easily tell which books were in which country. This app brings my collection, reading status, reviews and book locations into one place.
 
-## Expanding the Oxlint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Bookshelf and catalog views, grouped by reading status
+- Search, plus filters by status, language and location
+- Add, edit and delete books and their physical copies
+- Ratings and reviews imported from Goodreads
+- Owner-only editing; prices and locations stay private
+
+## Tech stack
+
+React + Vite, Supabase (PostgreSQL, Auth, Row Level Security), deployed on Vercel.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Add a `.env` file in the project root:
+
+```
+VITE_SUPABASE_URL=your-supabase-project-url
+VITE_SUPABASE_ANON_KEY=your-supabase-publishable-key
+```
+
+## Docs
+
+- PRD <!-- add link -->
+- Database changes: [`docs/database-changes.sql`](docs/database-changes.sql)
