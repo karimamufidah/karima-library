@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { deleteBook, updateBook } from "../services/books";
 import CopyList from "./CopyList";
+import { NOT_ON_GOODREADS } from "../constants";
+import { setNotOnGoodreads } from "../services/tags";
 
 function EditBookForm({ book, onDone, onCancel }) {
   const [form, setForm] = useState({
@@ -10,14 +12,20 @@ function EditBookForm({ book, onDone, onCancel }) {
     bookType: book.bookType ?? "fiction",
     language: book.language ?? "",
     status: book.statusCode ?? "to_read",
+    notOnGoodreads: book.tags?.includes(NOT_ON_GOODREADS) ?? false,
   });
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   function update(field) {
-    return (event) =>
-      setForm((current) => ({ ...current, [field]: event.target.value }));
+    return (event) => {
+      const { type, checked, value } = event.target;
+      setForm((current) => ({
+        ...current,
+        [field]: type === "checkbox" ? checked : value,
+      }));
+    };
   }
 
   async function handleSubmit(event) {
@@ -37,7 +45,11 @@ function EditBookForm({ book, onDone, onCancel }) {
     setSaving(true);
     try {
       await updateBook(book.id, { ...form, authors });
-      onDone();
+
+      const wasNotOnGoodreads = book.tags?.includes(NOT_ON_GOODREADS) ?? false;
+      if (form.notOnGoodreads !== wasNotOnGoodreads) {
+        await setNotOnGoodreads(book.id, form.notOnGoodreads);
+      }
     } catch (err) {
       console.error(err);
       setError("Couldn't save changes. Please try again.");
@@ -119,6 +131,15 @@ function EditBookForm({ book, onDone, onCancel }) {
             <option value="read">Read</option>
             <option value="dnf">Did not finish</option>
           </select>
+        </label>
+
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            checked={form.notOnGoodreads}
+            onChange={update("notOnGoodreads")}
+          />
+          Not listed on Goodreads
         </label>
       </fieldset>
 

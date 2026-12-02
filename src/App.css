@@ -603,3 +603,21 @@ button.spine:focus-visible {
   font-size: 12px;
   color: var(--kl-muted);
 }
+
+/* Label kecil di kartu */
+.book-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--kl-input-border);
+  color: var(--kl-muted);
+}

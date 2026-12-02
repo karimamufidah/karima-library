@@ -169,6 +169,8 @@ function App() {
                 cover={book.cover}
                 status={book.status}
                 locations={book.locations}
+                tags={book.tags}
+                isBorrowed={book.isBorrowed}
                 onEdit={() => setEditingBook(book)}
               />
             ))

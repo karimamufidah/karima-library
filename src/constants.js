@@ -17,3 +17,5 @@ export const LANGUAGE_LABELS = {
 };
 
 export const EMPTY_FILTERS = { status: "", location: "", language: "" };
+
+export const NOT_ON_GOODREADS = "Not on Goodreads";

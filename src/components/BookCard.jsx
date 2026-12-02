@@ -1,7 +1,17 @@
 import { useState } from "react";
 import { LOCATION_LABELS } from "../constants";
 
-function BookCard({ title, author, rating, cover, status, locations, onEdit }) {
+function BookCard({
+  title,
+  author,
+  rating,
+  cover,
+  status,
+  locations,
+  tags,
+  isBorrowed,
+  onEdit,
+}) {
   const [imageFailed, setImageFailed] = useState(false);
   const showCover = cover && !imageFailed;
 
@@ -32,9 +42,20 @@ function BookCard({ title, author, rating, cover, status, locations, onEdit }) {
         </p>
       )}
 
+      {(isBorrowed || tags?.length > 0) && (
+        <ul className="book-badges" aria-label="Labels">
+          {isBorrowed && <li className="book-badge">Borrowed</li>}
+          {tags?.map((tag) => (
+            <li key={tag} className="book-badge">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+
       {rating > 0 && (
         <p className="book-rating" aria-label={`${rating} out of 5 stars`}>
-          {"★".repeat(rating)}
+          ★ {Number(rating)}
         </p>
       )}
 

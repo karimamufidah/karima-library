@@ -20,7 +20,8 @@ export async function getBooks() {
       book_authors ( authors ( name ) ),
       reviews ( rating ),
       reading_status ( status ),
-      book_copies ( location )
+      book_copies ( location, ownership_type ),
+      book_tags ( tags ( name ) )
     `,
     )
     .order("title");
@@ -54,6 +55,12 @@ export async function getBooks() {
       status: STATUS_LABELS[status] ?? null,
       locations,
       copyCount: copies.length,
+      tags: (book.book_tags ?? [])
+        .map((link) => link.tags?.name)
+        .filter(Boolean),
+      isBorrowed:
+        copies.length > 0 &&
+        copies.every((copy) => copy.ownership_type === "borrowed"),
     };
   });
 }
