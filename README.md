@@ -38,5 +38,5 @@ VITE_SUPABASE_ANON_KEY=your-supabase-publishable-key
 
 ## Docs
 
-- PRD <!-- add link -->
+- [PRD](docs/PRD.md)
 - Database changes: [`docs/database-changes.sql`](docs/database-changes.sql)
