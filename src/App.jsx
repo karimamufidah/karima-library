@@ -9,6 +9,7 @@ import { getBooks } from "./services/books";
 import { getSession, onAuthChange, signOut } from "./services/auth";
 import { EMPTY_FILTERS } from "./constants";
 import "./App.css";
+import BookDetail from "./components/BookDetail";
 
 const SHELVES = [
   { code: "currently_reading", name: "Currently Reading" },
@@ -26,6 +27,7 @@ function App() {
   const [showLogin, setShowLogin] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
   const [editingBook, setEditingBook] = useState(null);
+  const [openBook, setOpenBook] = useState(null);
   const [view, setView] = useState("shelf");
 
   function loadBooks() {
@@ -184,11 +186,26 @@ function App() {
                 key={shelf.name}
                 name={shelf.name}
                 books={shelf.books}
-                onOpenBook={session ? setEditingBook : undefined}
+                onOpenBook={setOpenBook}
               />
             ))
           )}
         </div>
+      )}
+
+      {openBook && (
+        <BookDetail
+          book={openBook}
+          onClose={() => setOpenBook(null)}
+          onEdit={
+            session
+              ? () => {
+                  setOpenBook(null);
+                  setEditingBook(openBook);
+                }
+              : undefined
+          }
+        />
       )}
 
       {session && editingBook && (
