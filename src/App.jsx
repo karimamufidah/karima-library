@@ -182,10 +182,9 @@ function App() {
             shelves.map((shelf, index) => (
               <Shelf
                 key={shelf.name}
-                number={index + 1}
                 name={shelf.name}
                 books={shelf.books}
-                onEditBook={session ? setEditingBook : undefined}
+                onOpenBook={session ? setEditingBook : undefined}
               />
             ))
           )}

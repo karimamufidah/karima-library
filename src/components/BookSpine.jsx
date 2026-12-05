@@ -1,3 +1,6 @@
+import { useState } from "react";
+const COVER_WIDTH = 130;
+
 // Each book gets a stable look based on its id, so it never changes between visits
 const SPINE_LOOKS = [
   {
@@ -75,16 +78,10 @@ function spineLook(book) {
   return { look, width, height, tilted };
 }
 
-function BookSpine({ book, onEdit }) {
+function BookSpine({ book, active, onSelect, onOpen, onHover, onHoverEnd }) {
+  const [coverFailed, setCoverFailed] = useState(false);
   const { look, width, height, tilted } = spineLook(book);
   const label = book.author ? `${book.title} by ${book.author}` : book.title;
-
-  const style = {
-    width,
-    height,
-    background: look.bg,
-    color: look.fg,
-  };
 
   const titleStyle = {
     fontFamily: look.font,
@@ -96,31 +93,58 @@ function BookSpine({ book, onEdit }) {
     maxHeight: height - 20,
   };
 
-  const className = tilted ? "spine spine-tilted" : "spine";
-  const content = (
-    <span className="spine-title" style={titleStyle}>
-      {book.title}
-    </span>
-  );
-
-  if (onEdit) {
-    return (
-      <button
-        type="button"
-        className={className}
-        style={style}
-        onClick={onEdit}
-        aria-label={`Edit ${label}`}
-        title={label}
+  const coverContent =
+    book.cover && !coverFailed ? (
+      <img src={book.cover} alt="" onError={() => setCoverFailed(true)} />
+    ) : (
+      <span
+        className="generated-cover"
+        style={{ background: look.bg, color: look.fg }}
       >
-        {content}
-      </button>
+        <span className="generated-cover-title">{book.title}</span>
+        {book.author && (
+          <span className="generated-cover-author">{book.author}</span>
+        )}
+      </span>
     );
-  }
 
   return (
-    <div className={className} style={style} title={label}>
-      {content}
+    <div
+      className={tilted && !active ? "book-slot book-slot-tilted" : "book-slot"}
+      style={{ width: active ? COVER_WIDTH : width }}
+      data-book-id={book.id}
+    >
+      {active ? (
+        onOpen ? (
+          <button
+            type="button"
+            className="book-cover-face"
+            onClick={onOpen}
+            aria-label={`Open ${label}`}
+          >
+            {coverContent}
+          </button>
+        ) : (
+          <div className="book-cover-face" role="img" aria-label={label}>
+            {coverContent}
+          </div>
+        )
+      ) : (
+        <button
+          type="button"
+          className="spine"
+          style={{ width, height, background: look.bg, color: look.fg }}
+          onClick={onSelect}
+          onMouseEnter={onHover}
+          onMouseLeave={onHoverEnd}
+          aria-label={`Show ${label}`}
+          title={label}
+        >
+          <span className="spine-title" style={titleStyle}>
+            {book.title}
+          </span>
+        </button>
+      )}
     </div>
   );
 }
