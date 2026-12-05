@@ -50,9 +50,14 @@ function EditBookForm({ book, onDone, onCancel }) {
       if (form.notOnGoodreads !== wasNotOnGoodreads) {
         await setNotOnGoodreads(book.id, form.notOnGoodreads);
       }
+
+      // Close the editor and reload the list once everything is saved
+      onDone();
     } catch (err) {
       console.error(err);
       setError("Couldn't save changes. Please try again.");
+    } finally {
+      // Runs after success or failure, so the button never stays stuck
       setSaving(false);
     }
   }
