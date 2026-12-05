@@ -348,54 +348,73 @@ h1 {
   color: var(--kl-text);
 }
 
-/* Rak buku */
+/* Bookshelf (editorial style) */
 .bookshelf {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding: 16px 0 40px;
-  text-align: left;
+  gap: 44px;
+  padding: 24px 0 48px;
 }
 
 .shelf-header {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 0 20px 12px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 20px 20px;
+  text-align: center;
+}
+
+.shelf-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--kl-muted);
 }
 
 .shelf-header h2 {
   margin: 0;
-  font-size: 20px;
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: clamp(36px, 8vw, 72px);
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 
 .shelf-count {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--kl-muted);
 }
 
 .shelf-books {
   display: flex;
   align-items: flex-end;
-  gap: 4px;
-  height: 200px;
+  gap: 6px;
+  height: 250px;
   padding: 0 20px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  border-bottom: 1px solid var(--kl-text);
 }
 
 .spine {
   flex: none;
   border: none;
   padding: 0;
-  border-radius: 3px 3px 1px 1px;
+  border-radius: 2px 3px 3px 2px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   font: inherit;
-  box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.15);
-  transition: transform 0.15s ease;
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.spine-tilted {
+  transform: rotate(-5deg);
+  transform-origin: bottom left;
+  margin-left: 14px;
 }
 
 button.spine {
@@ -410,24 +429,12 @@ button.spine:focus-visible {
 .spine-title {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  max-height: 100%;
   padding: 10px 0;
-  font-size: 12px;
-  font-weight: 600;
   line-height: 1.1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-.shelf-ledge {
-  height: 14px;
-  margin: 0 12px;
-  border-radius: 3px;
-  background: var(--kl-wood);
-  box-shadow: 0 6px 10px rgba(80, 52, 24, 0.25);
-}
-
 .empty-state {
   padding: 0 20px;
   color: var(--kl-muted);

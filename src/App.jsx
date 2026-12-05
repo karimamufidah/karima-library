@@ -179,9 +179,10 @@ function App() {
           {shelves.length === 0 ? (
             <p className="empty-state">No books found.</p>
           ) : (
-            shelves.map((shelf) => (
+            shelves.map((shelf, index) => (
               <Shelf
                 key={shelf.name}
+                number={index + 1}
                 name={shelf.name}
                 books={shelf.books}
                 onEditBook={session ? setEditingBook : undefined}
