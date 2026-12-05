@@ -18,7 +18,11 @@ export async function getBooks() {
       book_type,
       language,
       book_authors ( authors ( name ) ),
-      reviews ( rating ),
+      page_count,
+      blurb,
+      blurb_source,
+      goodreads_link,
+      reviews ( rating, description, read_at ),
       reading_status ( status ),
       book_copies ( location, ownership_type ),
       book_tags ( tags ( name ) )
@@ -42,6 +46,10 @@ export async function getBooks() {
       ...new Set(copies.map((copy) => copy.location).filter(Boolean)),
     ];
 
+    // A book can have several reviews; prefer one with written text
+    const reviews = book.reviews ?? [];
+    const review = reviews.find((r) => r.description) ?? reviews[0];
+
     return {
       id: book.id,
       title: book.title,
@@ -50,7 +58,13 @@ export async function getBooks() {
       language: book.language,
       authorList,
       author: authorList.join(", "),
-      rating: book.reviews?.[0]?.rating ?? null,
+      rating: review?.rating ?? null,
+      review: review?.description ?? null,
+      readAt: review?.read_at ?? null,
+      pageCount: book.page_count,
+      blurb: book.blurb,
+      blurbSource: book.blurb_source,
+      goodreadsLink: book.goodreads_link,
       statusCode: status ?? null,
       status: STATUS_LABELS[status] ?? null,
       locations,
