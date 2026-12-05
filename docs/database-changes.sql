@@ -599,3 +599,11 @@ select
   (select count(*) from matched) as matched_books,
   (select count(*) from updated) as reviews_updated,
   (select count(*) from inserted) as reviews_added;
+
+-- =============================================
+-- 2026-12-05: Add ISBN and page count to books
+-- Page count sets spine thickness on the shelf; ISBN is used to fetch synopses.
+-- Data filled from the Goodreads export: see docs/data-imports/add-isbn-pages.sql
+-- =============================================
+alter table books add column if not exists isbn text;
+alter table books add column if not exists page_count integer check (page_count > 0);
