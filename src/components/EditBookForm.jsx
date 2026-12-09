@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { deleteBook, updateBook } from "../services/books";
+// NEW: updateSynopsis added here (one import line per file, no duplicates)
+import { deleteBook, updateBook, updateSynopsis } from "../services/books";
 import CopyList from "./CopyList";
 import { NOT_ON_GOODREADS } from "../constants";
 import { setNotOnGoodreads } from "../services/tags";
@@ -13,6 +14,8 @@ function EditBookForm({ book, onDone, onCancel }) {
     language: book.language ?? "",
     status: book.statusCode ?? "to_read",
     notOnGoodreads: book.tags?.includes(NOT_ON_GOODREADS) ?? false,
+    blurb: book.blurb ?? "", // NEW
+    blurbSource: book.blurbSource ?? "", // NEW
   });
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -45,6 +48,14 @@ function EditBookForm({ book, onDone, onCancel }) {
     setSaving(true);
     try {
       await updateBook(book.id, { ...form, authors });
+
+      // NEW: only touch the synopsis if it actually changed
+      if (
+        form.blurb !== (book.blurb ?? "") ||
+        form.blurbSource !== (book.blurbSource ?? "")
+      ) {
+        await updateSynopsis(book.id, form.blurb, form.blurbSource);
+      }
 
       const wasNotOnGoodreads = book.tags?.includes(NOT_ON_GOODREADS) ?? false;
       if (form.notOnGoodreads !== wasNotOnGoodreads) {
@@ -126,6 +137,21 @@ function EditBookForm({ book, onDone, onCancel }) {
               <option value={form.language}>{form.language}</option>
             )}
           </select>
+        </label>
+
+        {/* NEW: synopsis fields */}
+        <label>
+          Synopsis
+          <textarea rows={6} value={form.blurb} onChange={update("blurb")} />
+        </label>
+
+        <label>
+          Synopsis source
+          <input
+            value={form.blurbSource}
+            onChange={update("blurbSource")}
+            placeholder="e.g. Goodreads, back cover"
+          />
         </label>
 
         <label>

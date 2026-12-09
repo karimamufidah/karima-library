@@ -127,3 +127,20 @@ export async function deleteBook(id) {
     throw new Error("Book was not deleted. Are you logged in?");
   }
 }
+
+// Save the synopsis and where it came from; empty text clears both
+export async function updateSynopsis(bookId, blurb, blurbSource) {
+  const text = blurb.trim();
+  const { data, error } = await supabase
+    .from("books")
+    .update({
+      blurb: text || null,
+      blurb_source: text ? blurbSource.trim() || null : null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", bookId)
+    .select("id");
+
+  if (error) throw error;
+  if (!data?.length) throw new Error("Synopsis was not saved.");
+}

@@ -954,3 +954,8 @@ button.spine:focus-visible {
     animation: none;
   }
 }
+
+.book-form textarea {
+  resize: vertical;
+  font-family: inherit;
+}
