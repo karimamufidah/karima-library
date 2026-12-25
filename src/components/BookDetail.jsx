@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { LANGUAGE_LABELS } from "../constants";
+import ReadingProgress from "./ReadingProgress"; // NEW
 
 const SYNOPSIS_PREVIEW_LENGTH = 280;
 
@@ -12,7 +13,8 @@ function formatDate(value) {
   });
 }
 
-function BookDetail({ book, onClose, onEdit }) {
+// NEW: isOwner and onProgressChange props
+function BookDetail({ book, onClose, onEdit, isOwner, onProgressChange }) {
   const closeButtonRef = useRef(null);
   const onCloseRef = useRef(onClose);
   const [showFullSynopsis, setShowFullSynopsis] = useState(false);
@@ -53,6 +55,9 @@ function BookDetail({ book, onClose, onEdit }) {
     .join(" · ");
 
   const synopsisIsLong = (book.blurb?.length ?? 0) > SYNOPSIS_PREVIEW_LENGTH;
+
+  // NEW: progress logging is for the owner, on books currently being read
+  const showProgress = isOwner && book.statusCode === "currently_reading";
 
   return (
     <div className="detail-backdrop" onClick={onClose}>
@@ -100,6 +105,11 @@ function BookDetail({ book, onClose, onEdit }) {
               <li key={fact}>{fact}</li>
             ))}
           </ul>
+        )}
+
+        {/* NEW: reading progress, above the synopsis so it is quick to reach */}
+        {showProgress && (
+          <ReadingProgress book={book} onChange={onProgressChange} />
         )}
 
         <div className="detail-section">

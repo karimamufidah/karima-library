@@ -205,6 +205,8 @@ function App() {
                 }
               : undefined
           }
+          isOwner={Boolean(session)}
+          onProgressChange={loadBooks}
         />
       )}
 

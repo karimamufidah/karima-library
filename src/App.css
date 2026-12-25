@@ -959,3 +959,105 @@ button.spine:focus-visible {
   resize: vertical;
   font-family: inherit;
 }
+
+/* Reading progress (detail panel) */
+.reading-progress {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--kl-border);
+}
+
+.reading-progress h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.progress-summary {
+  margin: 0 0 8px;
+  color: var(--kl-muted);
+}
+
+.progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--kl-soft);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--kl-text);
+  transition: width 0.3s ease;
+}
+
+.progress-form {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.progress-form label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.progress-form input {
+  font-size: 16px;
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.progress-form button,
+.progress-finish button {
+  min-height: 44px;
+}
+
+.progress-finish {
+  margin-bottom: 12px;
+}
+
+.progress-history {
+  margin-top: 12px;
+}
+
+.progress-history summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.progress-history ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.progress-history li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--kl-border);
+  font-size: 14px;
+}
+
+.progress-remove {
+  min-height: 44px;
+  background: none;
+  border: none;
+  color: var(--kl-muted);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar-fill {
+    transition: none;
+  }
+}
