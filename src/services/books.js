@@ -23,19 +23,28 @@ export async function getBooks() {
       blurb_source,
       goodreads_link,
       reviews ( rating, description, read_at ),
-      reading_status ( status ),
+      reading_status ( status, started_at, finished_at ),
+      reading_progress ( page, logged_at ),
       book_copies ( location, ownership_type ),
       book_tags ( tags ( name ) )
     `,
     )
-    .order("title");
+    .order("title")
+    // NEW: only the latest page update per book (owner-only, so empty for visitors)
+    .order("logged_at", {
+      referencedTable: "reading_progress",
+      ascending: false,
+    })
+    .limit(1, { referencedTable: "reading_progress" });
 
   if (error) throw error;
 
   return data.map((book) => {
-    const status = Array.isArray(book.reading_status)
-      ? book.reading_status[0]?.status
-      : book.reading_status?.status;
+    // NEW: keep the whole reading_status row, not just the status
+    const readingStatus = Array.isArray(book.reading_status)
+      ? book.reading_status[0]
+      : book.reading_status;
+    const status = readingStatus?.status;
 
     const authorList = book.book_authors
       .map((link) => link.authors?.name)
@@ -49,6 +58,9 @@ export async function getBooks() {
     // A book can have several reviews; prefer one with written text
     const reviews = book.reviews ?? [];
     const review = reviews.find((r) => r.description) ?? reviews[0];
+
+    // NEW: latest logged page, if any
+    const latestProgress = book.reading_progress?.[0];
 
     return {
       id: book.id,
@@ -67,6 +79,10 @@ export async function getBooks() {
       goodreadsLink: book.goodreads_link,
       statusCode: status ?? null,
       status: STATUS_LABELS[status] ?? null,
+      startedAt: readingStatus?.started_at ?? null, // NEW
+      finishedAt: readingStatus?.finished_at ?? null, // NEW
+      currentPage: latestProgress?.page ?? null, // NEW
+      lastLoggedAt: latestProgress?.logged_at ?? null, // NEW
       locations,
       copyCount: copies.length,
       tags: (book.book_tags ?? [])
