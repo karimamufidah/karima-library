@@ -607,3 +607,53 @@ select
 -- =============================================
 alter table books add column if not exists isbn text;
 alter table books add column if not exists page_count integer check (page_count > 0);
+
+
+-- =============================================
+-- 2026-12-05: Add blurb_source 
+-- =============================================
+alter table books add column if not exists blurb_source text;
+
+-- =============================================
+-- 2026-12-25: Add blurb_source 
+-- =============================================
+-- v1.2 Reading progress
+
+-- 1. Start and finish dates on reading_status
+alter table reading_status
+  add column if not exists started_at date,
+  add column if not exists finished_at date;
+
+-- 2. Backfill finish dates from Goodreads read dates (books marked as read)
+update reading_status rs
+set finished_at = r.read_at::date
+from (
+  select book_id, max(read_at) as read_at
+  from reviews
+  where read_at is not null
+  group by book_id
+) r
+where r.book_id = rs.book_id
+  and rs.status = 'read'
+  and rs.finished_at is null;
+
+-- 3. One row per page update
+create table if not exists reading_progress (
+  id bigint generated always as identity primary key,
+  book_id bigint not null references books(id) on delete cascade,
+  page integer not null check (page > 0),
+  logged_at timestamptz not null default now()
+);
+
+create index if not exists reading_progress_book_idx
+  on reading_progress (book_id, logged_at desc);
+
+-- 4. Owner-only access, like book_copies
+alter table reading_progress enable row level security;
+
+create policy "Owner manages reading progress"
+  on reading_progress
+  for all
+  to authenticated
+  using (auth.uid() = 'YOUR-USER-ID'::uuid)
+  with check (auth.uid() = 'YOUR-USER-ID'::uuid);
