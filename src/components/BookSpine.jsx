@@ -1,4 +1,6 @@
 import { useState } from "react";
+import ProgressBar from "./ProgressBar"; // NEW
+
 const COVER_WIDTH = 130;
 
 // Each book gets a stable look based on its id, so it never changes between visits
@@ -115,20 +117,30 @@ function BookSpine({ book, active, onSelect, onOpen, onHover, onHoverEnd }) {
       data-book-id={book.id}
     >
       {active ? (
-        onOpen ? (
-          <button
-            type="button"
-            className="book-cover-face"
-            onClick={onOpen}
-            aria-label={`Open ${label}`}
-          >
-            {coverContent}
-          </button>
-        ) : (
-          <div className="book-cover-face" role="img" aria-label={label}>
-            {coverContent}
-          </div>
-        )
+        <>
+          {onOpen ? (
+            <button
+              type="button"
+              className="book-cover-face"
+              onClick={onOpen}
+              aria-label={`Open ${label}`}
+            >
+              {coverContent}
+            </button>
+          ) : (
+            <div className="book-cover-face" role="img" aria-label={label}>
+              {coverContent}
+            </div>
+          )}
+
+          {/* NEW: thin progress bar under the open cover (owner-only data) */}
+          {book.statusCode === "currently_reading" && (
+            <ProgressBar
+              currentPage={book.currentPage}
+              totalPages={book.pageCount}
+            />
+          )}
+        </>
       ) : (
         <button
           type="button"
