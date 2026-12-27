@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { LOCATION_LABELS } from "../constants";
+import ProgressBar from "./ProgressBar";
 
 function BookCard({
   title,
@@ -7,6 +8,9 @@ function BookCard({
   rating,
   cover,
   status,
+  statusCode, // NEW
+  currentPage, // NEW
+  pageCount, // NEW
   locations,
   tags,
   isBorrowed,
@@ -35,6 +39,15 @@ function BookCard({
       {author && <p className="book-author">{author}</p>}
 
       {status && <p className="book-status">{status}</p>}
+
+      {/* NEW: progress for books being read (owner-only data, so empty for visitors) */}
+      {statusCode === "currently_reading" && (
+        <ProgressBar
+          currentPage={currentPage}
+          totalPages={pageCount}
+          showDetails
+        />
+      )}
 
       {locations?.length > 0 && (
         <p className="book-locations">

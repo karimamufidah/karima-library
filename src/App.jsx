@@ -168,6 +168,9 @@ function App() {
                 rating={book.rating}
                 cover={book.cover}
                 status={book.status}
+                statusCode={book.statusCode}
+                currentPage={book.currentPage}
+                pageCount={book.pageCount}
                 locations={book.locations}
                 tags={session ? book.tags : []}
                 isBorrowed={book.isBorrowed}
